@@ -6,6 +6,7 @@ const storage = process.env.LUMYN_STORAGE === 'git' ? 'git' : 'local';
 
 export default defineConfig({
   test: {
+    retry: 2, // lets the report spot flaky tests
     reporters: ['default', ['@lumyn/vitest', { reportTitle: 'Lumyn CI examples', history: { storage } }]],
   },
 });
