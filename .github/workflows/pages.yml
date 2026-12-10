@@ -1,8 +1,16 @@
-# The "Publishing the latest report" example of the @lumyn/core README, with Vitest as the test command.
+# The "Publishing the latest report" example of the @lumyn/core README, with Vitest as the test command,
+# followed by a check that the history kept in git really grew.
 name: Report on GitHub Pages
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1' # every Monday: tells if a new Lumyn version or a GitHub change broke the example
+
+# One run at a time per branch, so two runs never count the same history or deploy over each other.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   e2e:
@@ -15,6 +23,14 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      # (not in the README) how many runs the lumyn-history branch has for this code branch
+      - name: Count the runs before this one
+        run: |
+          count=0
+          if git fetch --quiet --depth=1 origin lumyn-history 2>/dev/null; then
+            count=$(git ls-tree --name-only FETCH_HEAD "${GITHUB_REF_NAME}/" | wc -l | tr -d ' ')
+          fi
+          echo "BEFORE=$count" >> "$GITHUB_ENV"
       - run: npx vitest run
         env:
           LUMYN_STORAGE: git
@@ -22,6 +38,10 @@ jobs:
         if: always() && github.ref == 'refs/heads/main'
         with:
           path: lumyn-report
+      # (not in the README)
+      - name: Check the history
+        if: ${{ !cancelled() }}
+        run: node scripts/check-history.mjs --storage git --before "$BEFORE" --branch "$GITHUB_REF_NAME"
   # A job of its own: the Pages environment only accepts the default branch, and the tests run on every branch.
   publish:
     needs: e2e

@@ -1,8 +1,16 @@
-# The "Keeping the history in the CI cache" example of the @lumyn/core README, with Vitest as the test command.
+# The "Keeping the history in the CI cache" example of the @lumyn/core README, with Vitest as the test command,
+# followed by a check that the history really grew.
 name: History in the CI cache
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1' # every Monday: tells if a new Lumyn version or a GitHub change broke the example
+
+# One run at a time per branch, so two runs never count the same history.
+concurrency:
+  group: cache-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -21,6 +29,10 @@ jobs:
           restore-keys: |
             lumyn-history-${{ github.ref_name }}-
             lumyn-history-main-
+      # --- (not in the README) how many runs the restored history has ---
+      - name: Count the runs before this one
+        run: echo "BEFORE=$(jq '.runs | length' .lumyn/history.json 2>/dev/null || echo 0)" >> "$GITHUB_ENV"
+      # --- from the README, unchanged ---
       - run: npx vitest run
         env:
           LUMYN_STORAGE: local
@@ -30,6 +42,6 @@ jobs:
           path: .lumyn
           key: lumyn-history-${{ github.ref_name }}-${{ github.run_id }}
       # --- end of the README example ---
-      - name: Runs kept in the history
-        if: always()
-        run: jq '.runs | length' .lumyn/history.json
+      - name: Check the history
+        if: ${{ !cancelled() }}
+        run: node scripts/check-history.mjs --storage local --before "$BEFORE"
