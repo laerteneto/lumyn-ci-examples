@@ -11,3 +11,9 @@ describe('cart', () => {
     expect(total([])).toBe(0);
   });
 });
+
+describe('discount', () => {
+  it('takes 10% off (fails on purpose, to check that a red run is still saved and published)', () => {
+    expect(total([{ price: 100, qty: 1 }]) * 0.9).toBe(80);
+  });
+});
