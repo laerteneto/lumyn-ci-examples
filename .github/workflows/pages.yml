@@ -1,0 +1,38 @@
+# The "Publishing the latest report" example of the @lumyn/core README, with Vitest as the test command.
+name: Report on GitHub Pages
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # history in git
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx vitest run
+        env:
+          LUMYN_STORAGE: git
+      - uses: actions/upload-pages-artifact@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          path: lumyn-report
+  # A job of its own: the Pages environment only accepts the default branch, and the tests run on every branch.
+  publish:
+    needs: e2e
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

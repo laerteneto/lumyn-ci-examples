@@ -1,0 +1,35 @@
+# The "Keeping the history in the CI cache" example of the @lumyn/core README, with Vitest as the test command.
+name: History in the CI cache
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      # --- from the README, unchanged ---
+      - uses: actions/cache/restore@v6
+        with:
+          path: .lumyn
+          key: lumyn-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            lumyn-history-${{ github.ref_name }}-
+            lumyn-history-main-
+      - run: npx vitest run
+        env:
+          LUMYN_STORAGE: local
+      - uses: actions/cache/save@v6
+        if: always() # a run with failed tests has to be saved too
+        with:
+          path: .lumyn
+          key: lumyn-history-${{ github.ref_name }}-${{ github.run_id }}
+      # --- end of the README example ---
+      - name: Runs kept in the history
+        if: always()
+        run: jq '.runs | length' .lumyn/history.json

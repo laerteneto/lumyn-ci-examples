@@ -1,0 +1,13 @@
+{
+  "name": "lumyn-ci-examples",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway project that runs the CI examples of the Lumyn README for real",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@lumyn/vitest": "^0.11.1",
+    "vitest": "^5.1.2"
+  }
+}
