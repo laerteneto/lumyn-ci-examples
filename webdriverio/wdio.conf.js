@@ -5,7 +5,8 @@ if (process.env.CI) chromeArgs.push('--no-sandbox');
 
 export const config = {
   runner: 'local',
-  specs: ['./test/**/*.spec.js'],
+  // Not *.spec.js: the Vitest project at the root of the repository would pick those files up.
+  specs: ['./test/**/*.e2e.js'],
   maxInstances: 1,
   capabilities: [{ browserName: 'chrome', 'goog:chromeOptions': { args: chromeArgs } }],
   logLevel: 'warn',

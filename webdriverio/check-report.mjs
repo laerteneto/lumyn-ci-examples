@@ -1,4 +1,4 @@
-// Fails when the report of the run is not what the four tests of test/shop.spec.js must produce:
+// Fails when the report of the run is not what the four tests of test/shop.e2e.js must produce:
 // three passed, one failed on purpose, with the steps, the screenshot, the replay and the console error.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -37,7 +37,7 @@ const attempt = discount.attempts[0];
 assert.equal(discount.status, 'failed');
 assert.equal(attempt.category, 'assertion');
 assert.match(attempt.error.message, /Expected: "39.42"\s+Received: "43.80"/);
-assert.equal(attempt.error.codeFrame.file, 'test/shop.spec.js');
+assert.equal(attempt.error.codeFrame.file, 'test/shop.e2e.js');
 assert.equal(attempt.steps.at(-1).state, 'failed');
 assert.equal(attempt.screenshots.length, 1);
 assert.ok(inReport(attempt.screenshots[0].path), 'the screenshot is missing');
