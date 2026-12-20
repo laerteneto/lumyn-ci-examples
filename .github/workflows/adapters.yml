@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      # The Playwright example runs on the Chrome of the runner, but the video it records needs Playwright's ffmpeg.
+      - name: Install what Playwright records videos with
+        if: ${{ matrix.adapter == 'playwright' }}
+        run: npx playwright install ffmpeg
       # One test fails on purpose, so the run ends with exit code 1. The next step checks that code and the report.
       - name: Run the tests
         run: |
