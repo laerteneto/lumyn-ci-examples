@@ -31,7 +31,7 @@ describe('Hooks', () => {
       });
 
       it('sees what both beforeEach hooks did', async () => {
-        await expect($('#products li')).toBeExisting();
+        await expect($('#products li:first-child')).toBeExisting();
       });
     });
   });
