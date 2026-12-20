@@ -1,4 +1,4 @@
-// Headless Chrome against the static page in ./page, with the Lumyn service as its README shows.
+// Headless Chrome against the static page in ../page, with the Lumyn service as its README shows.
 const chromeArgs = ['--headless=new', '--window-size=1280,800'];
 // GitHub's Ubuntu runners do not let a downloaded Chrome start its sandbox.
 if (process.env.CI) chromeArgs.push('--no-sandbox');

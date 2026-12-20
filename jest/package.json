@@ -1,0 +1,16 @@
+{
+  "name": "lumyn-ci-examples-jest",
+  "private": true,
+  "description": "Runs @lumyn/jest from npm on a few unit tests",
+  "scripts": {
+    "test": "jest",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lumyn/core": "0.14.1",
+    "@lumyn/jest": "0.14.1",
+    "@types/node": "^22.0.0",
+    "jest": "30.5.2",
+    "typescript": "7.1.2"
+  }
+}

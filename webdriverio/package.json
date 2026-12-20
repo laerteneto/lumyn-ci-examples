@@ -5,13 +5,15 @@
   "description": "Runs @lumyn/webdriverio from npm against a small static page",
   "scripts": {
     "test": "wdio run wdio.conf.js",
-    "check": "node check-report.mjs"
+    "types": "tsc --noEmit"
   },
   "devDependencies": {
     "@lumyn/core": "0.14.1",
     "@lumyn/webdriverio": "0.14.1",
+    "@types/node": "^22.20.8",
     "@wdio/cli": "10.2.0",
     "@wdio/local-runner": "10.2.0",
-    "@wdio/mocha-framework": "10.2.0"
+    "@wdio/mocha-framework": "10.2.0",
+    "typescript": "^7.1.2"
   }
 }

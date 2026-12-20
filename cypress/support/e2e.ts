@@ -1,0 +1,1 @@
+import '@lumyn/cypress/support';

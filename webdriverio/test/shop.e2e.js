@@ -1,7 +1,7 @@
 import { lumyn } from '@lumyn/webdriverio/api';
 
-// The page is a file of this folder, opened without a server.
-const page = new URL('../page/index.html', import.meta.url).href;
+// The page is a file of this repository, opened without a server.
+const page = new URL('../../page/index.html', import.meta.url).href;
 
 describe('Tiny Shop', () => {
   beforeEach(async () => {

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": ["cypress", "node"]
+  },
+  "include": ["cypress.config.ts", "types-check.ts", "e2e", "support"]
+}

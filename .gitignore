@@ -2,3 +2,5 @@ node_modules
 lumyn-report
 lumyn-results
 .lumyn
+test-results
+cypress/cypress

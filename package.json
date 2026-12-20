@@ -4,10 +4,13 @@
   "type": "module",
   "description": "Throwaway project that runs the CI examples of the Lumyn README for real",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "types": "tsc --noEmit"
   },
   "devDependencies": {
     "@lumyn/vitest": "^0.13.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
