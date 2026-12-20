@@ -38,3 +38,7 @@ npm run types
 
 Dependabot opens a pull request when a new version of the Lumyn packages is on npm, and `adapters.yml` runs on it.
 The workflow also runs every Monday.
+
+`webdriverio-suite` is another kind of project: 37 tests written to be hard on `@lumyn/webdriverio` (page objects,
+tabs, an iframe, hooks that fail, retries, real requests), with a check of its own. Its
+[README](webdriverio-suite/README.md) says what each spec is there for.

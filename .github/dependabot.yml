@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: ['/', '/cypress', '/playwright', '/jest', '/webdriverio']
+    directories: ['/', '/cypress', '/playwright', '/jest', '/webdriverio', '/webdriverio-suite']
     schedule:
       interval: daily
     allow:
