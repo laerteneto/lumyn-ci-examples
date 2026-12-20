@@ -14,3 +14,18 @@ After the tests, the "Check the history" step (`scripts/check-history.mjs`) fail
 get this run: the report embeds one more run than before, the last one is this run, every test has its past
 results, and the cache file or the `lumyn-history` branch grew by one. Both workflows also run every Monday with
 no test failing on purpose, so a red scheduled run means the history itself broke.
+
+## WebdriverIO
+
+The `webdriverio` folder is a project of its own, with `@lumyn/webdriverio` and `@lumyn/core` installed from npm at
+an exact version. Its four tests open a small static page (`webdriverio/page/index.html`) in headless Chrome: three
+pass and one fails on purpose, so the report has a screenshot and a replay to show. `webdriverio.yml` runs them,
+checks the report (`webdriverio/check-report.mjs`) and uploads it as an artifact, so that job is green when the
+report is right, even with the failed test.
+
+```bash
+cd webdriverio
+npm ci
+npm test       # ends with exit code 1, because of the test that fails on purpose
+npm run check
+```
