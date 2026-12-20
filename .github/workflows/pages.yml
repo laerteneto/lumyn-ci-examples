@@ -28,11 +28,7 @@ jobs:
       # (not in the README) how many runs the lumyn-history branch has for this code branch
       - name: Count the runs before this one
         run: |
-          count=0
-          if git fetch --quiet --depth=1 origin lumyn-history 2>/dev/null; then
-            count=$(git ls-tree --name-only FETCH_HEAD "${GITHUB_REF_NAME}/" | wc -l | tr -d ' ')
-          fi
-          echo "BEFORE=$count" >> "$GITHUB_ENV"
+          echo "BEFORE=$(node scripts/history-runs.mjs "$GITHUB_REF_NAME")" >> "$GITHUB_ENV"
       - run: npx vitest run
         env:
           LUMYN_STORAGE: git
