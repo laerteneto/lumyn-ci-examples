@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Newsletter</title>
+  </head>
+  <body>
+    <button id="subscribe">Subscribe</button>
+    <span id="subscribed"></span>
+    <script>
+      document.getElementById('subscribe').addEventListener('click', () => {
+        document.getElementById('subscribed').textContent = 'Subscribed';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Suite shop</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      button { margin: 0.2rem; }
+      iframe { border: 1px solid #999; width: 320px; height: 90px; }
+    </style>
+  </head>
+  <body>
+    <h1>Suite shop</h1>
+    <button id="load">Load products</button>
+    <ul id="products"></ul>
+    <p>Items: <span id="count">0</span> · Total: <span id="total">0.00</span></p>
+    <button id="order">Place the order</button>
+    <p id="order-message"></p>
+    <button id="stock">Check the stock</button>
+    <p id="stock-message"></p>
+    <button id="recommend">Recommend something</button>
+    <ul id="recommendations"></ul>
+    <p><a id="details" href="/details.html" target="_blank">Open the details in a new tab</a></p>
+    <iframe id="newsletter" src="/frame.html" title="Newsletter"></iframe>
+    <script>
+      const cart = [];
+      const show = () => {
+        document.getElementById('count').textContent = String(cart.length);
+        document.getElementById('total').textContent = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+      };
+      document.getElementById('load').addEventListener('click', async () => {
+        const products = await (await fetch('/api/products')).json();
+        document.getElementById('products').innerHTML = products
+          .map((p) => `<li>${p.name} <button class="add" data-id="${p.id}">Add ${p.name}</button></li>`)
+          .join('');
+        for (const button of document.querySelectorAll('.add')) {
+          button.addEventListener('click', () => {
+            cart.push(products.find((p) => String(p.id) === button.dataset.id));
+            show();
+          });
+        }
+      });
+      document.getElementById('order').addEventListener('click', async () => {
+        const response = await fetch('/api/orders', { method: 'POST', body: JSON.stringify(cart) });
+        const { order } = await response.json();
+        document.getElementById('order-message').textContent = `Order ${order} placed`;
+      });
+      document.getElementById('stock').addEventListener('click', async () => {
+        const response = await fetch('/api/stock');
+        if (!response.ok) {
+          console.error(`Stock check failed with status ${response.status}`);
+          document.getElementById('stock-message').textContent = 'The stock is not available right now';
+        }
+      });
+      document.getElementById('recommend').addEventListener('click', async () => {
+        const items = await (await fetch('/api/recommendations')).json();
+        document.getElementById('recommendations').innerHTML = items.map((item) => `<li>${item}</li>`).join('');
+      });
+    </script>
+  </body>
+</html>
