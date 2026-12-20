@@ -1,0 +1,15 @@
+# Opens one pull request when a new version of the Lumyn packages is on npm, so every release runs here.
+# The test runners (Cypress, Playwright, WebdriverIO, Jest, Vitest) are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ['/', '/cypress', '/playwright', '/jest', '/webdriverio']
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: '@lumyn/*'
+    groups:
+      lumyn:
+        patterns: ['@lumyn/*']
+    commit-message:
+      prefix: 'chore(deps)'

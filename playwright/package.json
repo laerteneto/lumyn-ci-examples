@@ -1,0 +1,17 @@
+{
+  "name": "lumyn-ci-examples-playwright",
+  "private": true,
+  "type": "module",
+  "description": "Runs @lumyn/playwright from npm against a small static page",
+  "scripts": {
+    "test": "playwright test",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lumyn/core": "0.14.3",
+    "@lumyn/playwright": "0.14.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.0.0",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tiny Shop</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+      }
+      button {
+        margin-right: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tiny Shop</h1>
+    <p>
+      <button data-name="Notebook" data-price="21.90">Add Notebook</button>
+      <button data-name="Pen" data-price="3.50">Add Pen</button>
+    </p>
+    <ul id="cart-items"></ul>
+    <p>Items: <span id="cart-count">0</span></p>
+    <p>Total: <span id="cart-total">0.00</span></p>
+    <p>
+      <label>Coupon <input id="coupon" /></label>
+      <button id="apply-coupon">Apply</button>
+    </p>
+    <p id="coupon-message" role="status"></p>
+    <script>
+      let total = 0;
+      let count = 0;
+      for (const button of document.querySelectorAll('button[data-name]')) {
+        button.addEventListener('click', () => {
+          total += Number(button.dataset.price);
+          count += 1;
+          const item = document.createElement('li');
+          item.textContent = button.dataset.name;
+          document.getElementById('cart-items').append(item);
+          document.getElementById('cart-count').textContent = String(count);
+          document.getElementById('cart-total').textContent = total.toFixed(2);
+        });
+      }
+      document.getElementById('apply-coupon').addEventListener('click', () => {
+        const code = document.getElementById('coupon').value;
+        console.error(`Coupon "${code}" is not valid`);
+        document.getElementById('coupon-message').textContent = 'This coupon is not valid.';
+      });
+    </script>
+  </body>
+</html>

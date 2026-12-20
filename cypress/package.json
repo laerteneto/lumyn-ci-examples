@@ -1,0 +1,17 @@
+{
+  "name": "lumyn-ci-examples-cypress",
+  "private": true,
+  "type": "module",
+  "description": "Runs @lumyn/cypress from npm against a small static page",
+  "scripts": {
+    "test": "cypress run --browser chrome",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lumyn/core": "0.14.3",
+    "@lumyn/cypress": "0.14.3",
+    "@types/node": "^22.20.8",
+    "cypress": "16.6.0",
+    "typescript": "7.1.2"
+  }
+}

@@ -6,8 +6,8 @@
 //   node scripts/check-history.mjs --storage git --before 3 --branch main
 //
 // --before is the number of runs the storage held before the tests ran (0 when there was none).
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { historyRuns } from './history-runs.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -19,9 +19,10 @@ const storage = option('storage', 'local');
 const before = Number(option('before', '0'));
 const branch = option('branch', 'main');
 
-// Lumyn's defaults: the local file keeps 20 runs, the git branch 100 per code branch, the report embeds 30.
+// Lumyn's defaults: the local file keeps 20 runs and the git branch 100 per code branch. The report embeds this
+// run and up to 29 of the runs the storage held before it, so with the local file full it embeds 21.
 const STORED_LIMIT = storage === 'git' ? 100 : 20;
-const EMBEDDED_LIMIT = storage === 'git' ? 30 : 20;
+const EMBEDDED_LIMIT = 30;
 
 const problems = [];
 const check = (ok, message) => {
@@ -67,10 +68,8 @@ if (before > 0) {
 
 // The place where the history is kept got this run too.
 if (storage === 'git') {
-  execFileSync('git', ['fetch', '--quiet', '--depth=1', 'origin', 'lumyn-history'], { stdio: 'inherit' });
-  const files = execFileSync('git', ['ls-tree', '--name-only', 'FETCH_HEAD', `${branch}/`], { encoding: 'utf8' })
-    .split('\n')
-    .filter(Boolean);
+  // The folder of a branch is not always its name (see history-runs.mjs).
+  const files = historyRuns(branch);
   const expected = before > 0 ? Math.min(before + 1, STORED_LIMIT) : 1;
   check(files.length === expected, `the lumyn-history branch has ${expected} files for "${branch}" (it has ${files.length})`);
 } else {
